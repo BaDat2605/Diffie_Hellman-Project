@@ -10,9 +10,8 @@
 class uint512_t
 {
 private:
-    uint64_t parts[8]; // 8 * 64 bits = 512 bits, little-endian (parts[0] is least significant)
-
 public:
+    uint64_t parts[8]; // 8 * 64 bits = 512 bits, little-endian (parts[0] is least significant)
     uint512_t();
     uint512_t(uint64_t num);
     uint512_t(const std::string &str);
@@ -50,9 +49,6 @@ public:
     void print_hex() const;
     void print_dec() const;
     std::string to_string() const;
-
-    // Friend functions or helper accessors if needed
-    const uint64_t* get_parts() const { return parts; }
 };
 
 #endif

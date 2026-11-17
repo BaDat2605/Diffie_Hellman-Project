@@ -83,7 +83,29 @@ bool array_num(uint512_t &n, uint64_t &num_square, uint512_t &base_square, uint5
     return false;
 }
 
-bool check_prime(uint512_t &n) {
+uint512_t generate_safe_prime(uint64_t* attempts) {
+    random_device rd;
+    uniform_int_distribution<unsigned int> random_byte(0, 255);
+    uint8_t seed[32];
+    for (auto& byte : seed)
+        byte = static_cast<uint8_t>(random_byte(rd));
+    prng_ctx ctx;
+    prng_seed(&ctx, seed, sizeof(seed));
+
+    if (attempts)
+        *attempts = 0;
+    for (;;) {
+        uint512_t p = prng_next_t_bits(&ctx, 512);
+        // p = 4k + 3 makes both p and q = (p - 1) / 2 odd.
+        p.parts[0] |= UINT64_C(3);
+        if (attempts)
+            ++(*attempts);
+        if (check_safe_prime(p))
+            return p;
+    }
+}
+
+bool check_safe_prime(uint512_t &n) {
     // A safe prime requires both n and q = (n - 1) / 2 to be prime.
     if (n < uint512_t(5))
         return false;

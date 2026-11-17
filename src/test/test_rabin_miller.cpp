@@ -21,7 +21,7 @@ static bool trial_safe_prime(uint64_t n) {
 
 static void check(uint512_t n, bool expected) {
     const uint512_t original = n;
-    assert(check_prime(n) == expected);
+    assert(check_safe_prime(n) == expected);
     assert(n == original);
 }
 
@@ -92,5 +92,16 @@ int main() {
     check(uint512_t(std::string(
         "5098666829598602697273106220776298357442758111294568600379233498407819458845029440636134921896595265842259814061470307790094383223312278655311241489612483")), false);
 
-    std::cout << "Safe-prime and PRNG checks passed.\n";
+    uint64_t attempts = 0;
+    uint512_t generated = generate_safe_prime(&attempts);
+    assert(attempts > 0);
+    assert((generated.parts[7] >> 63) == 1);
+    assert((generated.parts[0] & 3) == 3);
+    assert(check_safe_prime(generated));
+    const uint512_t generated_q = (generated - uint512_t(1)) >> 1;
+    // Cross-check with the separate primality.cpp implementation.
+    assert(miller_rabin(generated, 32, &ctx));
+    assert(miller_rabin(generated_q, 32, &ctx));
+
+    std::cout << "Safe-prime generation, primality and PRNG checks passed.\n";
 }

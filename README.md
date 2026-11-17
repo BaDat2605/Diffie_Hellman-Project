@@ -16,12 +16,18 @@ Chạy toàn bộ test số nguyên lớn, modulo, PRNG và Miller–Rabin:
 make test
 ```
 
-Đo 10 lần tìm safe prime 512 bit bằng `check_prime`:
+Đo 10 lần tìm safe prime 512 bit bằng `check_safe_prime`:
 
 ```bash
 make bin/benchmark_safe_prime
 ./bin/benchmark_safe_prime 10
 ```
+
+Gọi `uint512_t p = generate_safe_prime();` (khai báo trong
+`src/rabin_miller.h`) để sinh safe prime đúng 512 bit. Hàm sinh ứng viên
+ngẫu nhiên và gọi `check_safe_prime(p)` đến khi đạt yêu cầu.
+Có thể truyền `&attempts` với biến `uint64_t` để đếm số ứng viên đã thử.
+Kiểu `uint512_t` hiện tại chưa hỗ trợ số lớn hơn 512 bit.
 
 Thời gian bao gồm khởi tạo PRNG, sinh ứng viên và kiểm tra cả `p` lẫn
 `(p - 1) / 2`; không bao gồm biên dịch hay in kết quả. Kiểm tra các số lớn

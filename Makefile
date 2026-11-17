@@ -1,6 +1,6 @@
 CXX = g++
 CC = gcc
-CXXFLAGS = -Ilib -std=c++11 -Wall
+CXXFLAGS = -Ilib -std=c++11 -Wall -O2
 CFLAGS = -Ilib -Wall
 
 SRC_DIR = src

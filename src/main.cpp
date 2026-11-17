@@ -3,7 +3,7 @@
 int main()
 {
     uint512_t a;
-    uint8_t seed[32];
+    uint8_t seed[32] = {};
     std::memcpy(seed, "seed", sizeof("seed"));
     prng_ctx ctx;
 

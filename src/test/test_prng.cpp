@@ -9,9 +9,9 @@ int main()
 
     prng_seed(&ctx, seed, sizeof(seed));
 
-    for (int i = 0; i < 100; i++)
+    for (int i = 1; i <= 512; i++)
     {
-        a = prng_next_u512(&ctx);
+        a = prng_next_t_bits(&ctx, i);
         a.print_dec();
         printf("\n");
     }

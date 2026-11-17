@@ -13,5 +13,6 @@ prng_ctx;
 
 void prng_seed (prng_ctx*, uint8_t* , size_t);
 uint512_t prng_next_u512 (prng_ctx*);
+uint512_t prng_next_t_bits (prng_ctx*, uint16_t);
 
 #endif
